@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Bài Test Tương Thích Cặp Đôi — Loveprint</title>
+<meta name="description" content="Khám phá mức độ tương thích trong mối quan hệ qua 15 câu hỏi sâu sắc về giá trị sống, giao tiếp và kết nối.">
+<meta property="og:title" content="Loveprint — Bài Test Tương Thích Cặp Đôi">
+<meta property="og:description" content="15 câu hỏi giúp hai bạn hiểu nhau sâu hơn 🌿">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F8F4F0;
+    --bg2: #FFF9F5;
+    --card: #FFFFFF;
+    --primary: #C4756E;
+    --primary-soft: #F3DFDC;
+    --primary-pale: #FBF0EE;
+    --primary-dark: #A85D56;
+    --accent: #8B7B6B;
+    --sage: #7A9E8E;
+    --sage-soft: #E0EDE6;
+    --lavender: #9B8BB4;
+    --lavender-soft: #EBE4F4;
+    --warm: #C49A6C;
+    --warm-soft: #F5E8D8;
+    --sky: #7A9EB4;
+    --sky-soft: #DDE8F0;
+    --text: #3A2E2A;
+    --text-mid: #6B5C56;
+    --text-light: #9B8E88;
+    --text-muted: #C4B8B2;
+    --border: #E8DFD8;
+    --shadow: rgba(58, 46, 42, 0.06);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .orb { position: fixed; border-radius: 50%; pointer-events: none; z-index: 0; filter: blur(80px); }
+  .orb-1 { width: 400px; height: 400px; top: -10%; right: -8%; background: rgba(196,117,110,0.06); animation: orbF 20s ease-in-out infinite; }
+  .orb-2 { width: 350px; height: 350px; bottom: -5%; left: -10%; background: rgba(122,158,142,0.05); animation: orbF 25s ease-in-out infinite reverse; }
+  @keyframes orbF { 0%,100%{transform:translate(0,0)} 50%{transform:translate(20px,-15px)} }
+
+  .app {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 20px 18px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ====== SCREENS ====== */
+  .screen { display: none; }
+  .screen.active { display: block; animation: fadeIn 0.5s ease-out; }
+
+  /* ====== INTRO ====== */
+  .intro {
+    min-height: 90vh;
+    min-height: 90dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 8px;
+  }
+
+  .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--primary);
+    margin-bottom: 24px;
+    opacity: 0.8;
+  }
+
+  .intro-icon {
+    font-size: 38px;
+    margin-bottom: 20px;
+    animation: pulse 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse { 0%,100%{transform:scale(1);opacity:.9} 50%{transform:scale(1.06);opacity:1} }
+
+  .intro h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.25;
+    margin-bottom: 16px;
+    letter-spacing: -0.3px;
+  }
+
+  .intro h1 em { font-style: italic; color: var(--primary); }
+
+  .intro-p {
+    font-size: 15px;
+    color: var(--text-light);
+    font-weight: 300;
+    line-height: 1.7;
+    max-width: 400px;
+    margin-bottom: 28px;
+  }
+
+  .intro-meta {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    margin-bottom: 36px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn-primary {
+    padding: 16px 48px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 0.4px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 28px rgba(196,117,110,0.22);
+    -webkit-appearance: none;
+  }
+
+  .btn-primary:hover, .btn-primary:active {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 32px rgba(196,117,110,0.3);
+  }
+
+  .credit {
+    margin-top: 40px;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.3px;
+  }
+
+  /* ====== NAME ====== */
+  .name-screen {
+    min-height: 75vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 8px;
+  }
+
+  .name-screen h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 8px;
+  }
+
+  .name-screen .sub { font-size: 14px; color: var(--text-light); margin-bottom: 28px; font-weight: 300; }
+
+  .field { width: 100%; max-width: 320px; margin-bottom: 28px; }
+
+  .text-input {
+    width: 100%;
+    padding: 16px 20px;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    color: var(--text);
+    background: var(--card);
+    outline: none;
+    transition: all 0.3s;
+    text-align: center;
+    -webkit-appearance: none;
+  }
+
+  .text-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-pale); }
+  .text-input::placeholder { color: var(--text-muted); font-weight: 300; }
+
+  /* ====== QUIZ ====== */
+  .quiz-head {
+    text-align: center;
+    padding: 24px 0 4px;
+  }
+
+  .quiz-head h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  .quiz-head .pname { font-size: 13px; color: var(--primary); font-weight: 500; margin-top: 2px; }
+
+  /* Progress */
+  .prog { margin: 18px 0 24px; }
+
+  .prog-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+
+  .prog-step { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: var(--text-mid); }
+  .prog-pct { font-size: 11px; color: var(--text-muted); font-weight: 600; letter-spacing: 1px; }
+
+  .prog-track { height: 3px; background: var(--border); border-radius: 3px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--lavender)); border-radius: 3px; transition: width 0.5s cubic-bezier(.22,1,.36,1); }
+
+  .dots { display: flex; gap: 5px; justify-content: center; margin-top: 10px; flex-wrap: wrap; }
+  .dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--border);
+    transition: all 0.3s;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dot.done { background: var(--primary-soft); }
+  .dot.now { background: var(--primary); transform: scale(1.35); }
+
+  /* Card */
+  .qcard {
+    background: var(--card);
+    border-radius: 22px;
+    padding: 32px 24px 28px;
+    box-shadow: 0 4px 20px var(--shadow), 0 0 0 1px rgba(0,0,0,0.015);
+    animation: cardUp 0.4s cubic-bezier(.22,1,.36,1);
+  }
+
+  @keyframes cardUp { from{opacity:0;transform:translateY(14px) scale(.98)} to{opacity:1;transform:none} }
+
+  .qcat {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+
+  .c-life { background: var(--primary-pale); color: var(--primary-dark); }
+  .c-val  { background: var(--lavender-soft); color: var(--lavender); }
+  .c-com  { background: var(--sage-soft); color: var(--sage); }
+  .c-con  { background: var(--warm-soft); color: var(--warm); }
+  .c-fut  { background: var(--sky-soft); color: var(--sky); }
+
+  .qnum { font-size: 10px; color: var(--text-muted); font-weight: 700; letter-spacing: 1.5px; margin-bottom: 10px; }
+
+  .qtxt {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.45;
+    margin-bottom: 20px;
+  }
+
+  .qhint {
+    font-size: 13px;
+    color: var(--text-light);
+    font-style: italic;
+    line-height: 1.5;
+    margin-bottom: 18px;
+    padding-left: 13px;
+    border-left: 2px solid var(--border);
+  }
+
+  textarea.ans {
+    width: 100%;
+    min-height: 115px;
+    padding: 16px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--bg2);
+    outline: none;
+    resize: vertical;
+    line-height: 1.65;
+    transition: all 0.3s;
+    -webkit-appearance: none;
+  }
+
+  textarea.ans:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-pale); background: #fff; }
+  textarea.ans::placeholder { color: var(--text-muted); font-weight: 300; font-style: italic; }
+
+  .cc { text-align: right; font-size: 11px; color: var(--text-muted); margin-top: 6px; }
+
+  /* Nav */
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; }
+
+  .nbtn {
+    padding: 11px 24px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: none;
+    -webkit-appearance: none;
+  }
+
+  .nb-back { background: transparent; color: var(--text-light); border: 1.5px solid var(--border); }
+  .nb-back:hover { border-color: var(--text-light); }
+  .nb-skip { background: transparent; color: var(--text-muted); font-size: 13px; padding: 11px 14px; }
+  .nb-next { background: var(--primary); color: #fff; box-shadow: 0 4px 14px rgba(196,117,110,0.18); }
+  .nb-next:hover { background: var(--primary-dark); }
+
+  .nav-l { display: flex; gap: 4px; }
+
+  /* ====== RESULTS ====== */
+  .res-hero { text-align: center; padding: 36px 0 28px; }
+  .res-hero .ico { font-size: 42px; margin-bottom: 14px; }
+  .res-hero h2 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 500; margin-bottom: 4px; }
+  .res-hero p { font-size: 13px; color: var(--text-light); }
+
+  .sec {
+    background: var(--card);
+    border-radius: 18px;
+    padding: 24px 22px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 14px var(--shadow);
+    animation: slideUp 0.45s ease-out both;
+  }
+  .sec:nth-child(2){animation-delay:.06s}
+  .sec:nth-child(3){animation-delay:.12s}
+  .sec:nth-child(4){animation-delay:.18s}
+  .sec:nth-child(5){animation-delay:.24s}
+
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .qa { padding: 14px 0; border-bottom: 1px solid rgba(232,223,216,0.4); }
+  .qa:last-child { border-bottom: none; }
+  .qa-q { font-size: 13px; color: var(--text-light); font-weight: 500; margin-bottom: 6px; line-height: 1.4; }
+  .qa-a { font-size: 14.5px; line-height: 1.6; white-space: pre-wrap; }
+  .qa-a.empty { color: var(--text-muted); font-style: italic; font-size: 13px; }
+
+  .analysis-box {
+    margin-top: 14px;
+    padding: 14px 16px;
+    background: var(--bg2);
+    border-radius: 12px;
+  }
+
+  .analysis-label { font-size: 11px; font-weight: 700; color: var(--warm); letter-spacing: 0.5px; margin-bottom: 8px; }
+
+  .tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 11.5px;
+    font-weight: 600;
+    margin: 2px;
+  }
+  .tg { background: var(--sage-soft); color: #4A7A5E; }
+  .ta { background: var(--warm-soft); color: #9E7A3A; }
+  .tr { background: var(--primary-soft); color: var(--primary-dark); }
+  .tb { background: var(--sky-soft); color: #4A7A9E; }
+
+  .insight {
+    background: linear-gradient(135deg, var(--primary-pale), var(--lavender-soft));
+    border-radius: 18px;
+    padding: 24px 22px;
+    margin-top: 18px;
+    animation: slideUp 0.5s ease-out 0.3s both;
+  }
+
+  .insight h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+
+  .insight p { font-size: 14px; line-height: 1.7; margin-bottom: 8px; }
+
+  /* Share / Copy */
+  .share-section {
+    margin-top: 28px;
+    text-align: center;
+    animation: slideUp 0.5s ease-out 0.4s both;
+  }
+
+  .share-section p {
+    font-size: 13px;
+    color: var(--text-light);
+    margin-bottom: 14px;
+  }
+
+  .share-btns {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .sbtn {
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s;
+    border: none;
+    -webkit-appearance: none;
+  }
+
+  .sbtn-copy {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(196,117,110,0.2);
+  }
+
+  .sbtn-copy:hover { background: var(--primary-dark); }
+
+  .sbtn-copy.copied {
+    background: var(--sage);
+    box-shadow: 0 4px 14px rgba(122,158,142,0.2);
+  }
+
+  .sbtn-redo {
+    background: transparent;
+    color: var(--text-light);
+    border: 1.5px solid var(--border);
+  }
+
+  .sbtn-redo:hover { border-color: var(--primary); color: var(--primary); }
+
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--text);
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0;
+    transition: all 0.35s ease;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Footer */
+  .footer {
+    text-align: center;
+    margin-top: 36px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer p { font-size: 11px; color: var(--text-muted); line-height: 1.6; }
+
+  .hidden { display: none !important; }
+
+  @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+  @keyframes slideUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
+
+  @media(max-width:480px){
+    .app{padding:14px 14px 60px}
+    .qcard{padding:26px 18px 22px}
+    .qtxt{font-size:19px}
+    .intro h1{font-size:28px}
+    textarea.ans{min-height:100px;font-size:14px}
+    .btn-primary{padding:15px 40px}
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<div class="app" id="app">
+
+  <!-- ========== INTRO ========== -->
+  <div class="screen active" id="s-intro">
+    <div class="intro">
+      <div class="brand">Loveprint</div>
+      <div class="intro-icon">🌿</div>
+      <h1>Khám Phá<br><em>Sự Tương Thích</em></h1>
+      <p class="intro-p">
+        Một bài test nhỏ từ nhóm nghiên cứu tâm lý mối quan hệ — giúp hai bạn hiểu nhau sâu hơn qua những câu hỏi về giá trị sống, cách yêu thương, và điều mình thật sự cần.
+      </p>
+      <div class="intro-meta">
+        <span>✦ 15 câu hỏi</span>
+        <span>✦ ~7 phút</span>
+        <span>✦ Hoàn toàn riêng tư</span>
+      </div>
+      <button class="btn-primary" onclick="go('s-name')">Bắt đầu</button>
+      <div class="credit">© 2025 Loveprint · Relationship Compatibility</div>
+    </div>
+  </div>
+
+  <!-- ========== NAME ========== -->
+  <div class="screen" id="s-name">
+    <div class="name-screen">
+      <div style="font-size:30px;margin-bottom:14px">✍️</div>
+      <h2>Tên bạn là gì?</h2>
+      <p class="sub">Để cá nhân hóa kết quả cho bạn</p>
+      <div class="field">
+        <input type="text" class="text-input" id="inpName" placeholder="Nhập tên..." maxlength="30" autocomplete="given-name" enterkeyhint="go">
+      </div>
+      <button class="btn-primary" onclick="begin()" style="padding:14px 40px;font-size:14px">Tiếp tục →</button>
+    </div>
+  </div>
+
+  <!-- ========== QUIZ ========== -->
+  <div class="screen" id="s-quiz">
+    <div class="quiz-head">
+      <h1>Loveprint</h1>
+      <div class="pname" id="lbName"></div>
+    </div>
+    <div class="prog">
+      <div class="prog-top">
+        <span class="prog-step" id="pStep"></span>
+        <span class="prog-pct" id="pPct"></span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" id="pBar"></div></div>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div id="qArea"></div>
+  </div>
+
+  <!-- ========== RESULTS ========== -->
+  <div class="screen" id="s-res"></div>
+</div>
+
+<div class="toast" id="toast">Đã copy kết quả!</div>
+
+<script>
+const Q = [
+  {id:1,cat:"life",cl:"c-life",lb:"Lối sống",ic:"🏡",
+   q:"Cuối tuần lý tưởng của bạn trông như thế nào?",
+   h:"Không có đúng sai — mỗi người có cách nạp năng lượng riêng.",
+   ph:"Ví dụ: Mình thích ngủ nướng, rồi đi cafe đọc sách... hoặc đi picnic nếu trời đẹp..."},
+
+  {id:2,cat:"life",cl:"c-life",lb:"Lối sống",ic:"🏡",
+   q:"Bạn nghĩ thế nào về không gian riêng khi yêu nhau?",
+   h:"Có người cần bên nhau 24/7, có người cần \"me time\" — không ai sai cả.",
+   ph:"Ví dụ: Mình nghĩ mỗi người vẫn cần thời gian cho bản thân, nhưng..."},
+
+  {id:3,cat:"life",cl:"c-life",lb:"Lối sống",ic:"🏡",
+   q:"Tiền bạc trong mối quan hệ — bạn nghĩ nên xử lý thế nào?",
+   h:"Ai trả tiền hẹn hò? Tiết kiệm hay tận hưởng? Chung hay riêng?",
+   ph:"Ví dụ: Mình nghĩ ban đầu thì chia đều, về sau nếu nghiêm túc hơn thì..."},
+
+  {id:4,cat:"val",cl:"c-val",lb:"Giá trị sống",ic:"💎",
+   q:"Theo bạn, điều gì giữ cho một mối quan hệ bền lâu?",
+   h:"Không phải câu trả lời mẫu — hãy chia sẻ điều bạn thật sự tin.",
+   ph:"Ví dụ: Mình nghĩ là sự tin tưởng và khả năng nói chuyện thẳng thắn..."},
+
+  {id:5,cat:"val",cl:"c-val",lb:"Giá trị sống",ic:"💎",
+   q:"Bạn nghĩ thế nào về ghen tuông? Khi nào thì bình thường, khi nào thì quá?",
+   h:null,
+   ph:"Ví dụ: Ghen một chút thì cute, nhưng nếu kiểm soát tin nhắn thì..."},
+
+  {id:6,cat:"val",cl:"c-val",lb:"Giá trị sống",ic:"💎",
+   q:"Nếu phải chọn giữa cơ hội sự nghiệp rất tốt ở xa và mối quan hệ đang ổn, bạn sẽ nghĩ thế nào?",
+   h:"Không có đáp án đúng — chỉ muốn hiểu cách bạn suy nghĩ thôi.",
+   ph:"Ví dụ: Mình sẽ cố tìm cách cân bằng, nhưng nếu buộc phải chọn thì..."},
+
+  {id:7,cat:"com",cl:"c-com",lb:"Giao tiếp",ic:"💬",
+   q:"Khi buồn hoặc giận người yêu, bạn thường phản ứng thế nào?",
+   h:"Im lặng? Nói thẳng? Viết tin nhắn dài? Mỗi người một kiểu.",
+   ph:"Ví dụ: Mình hay im lặng một lúc để nguội rồi mới nói, vì sợ nói lúc nóng sẽ..."},
+
+  {id:8,cat:"com",cl:"c-com",lb:"Giao tiếp",ic:"💬",
+   q:"Bạn thể hiện tình cảm với người yêu bằng cách nào nhiều nhất?",
+   h:"Lời nói, hành động, quà tặng, sự quan tâm, hay tiếp xúc gần gũi?",
+   ph:"Ví dụ: Mình hay chăm sóc bằng hành động nhỏ — nấu ăn, nhắc uống nước..."},
+
+  {id:9,cat:"con",cl:"c-con",lb:"Sự kết nối",ic:"🌙",
+   q:"Sự gần gũi thể chất (ôm, nắm tay, hôn...) quan trọng thế nào với bạn trong mối quan hệ?",
+   h:"Mỗi người có \"ngôn ngữ yêu thương\" khác nhau — không ai đúng ai sai.",
+   ph:"Ví dụ: Với mình thì khá quan trọng, vì mình cảm nhận tình yêu rõ nhất qua sự gần gũi..."},
+
+  {id:10,cat:"con",cl:"c-con",lb:"Sự kết nối",ic:"🌙",
+   q:"Bạn nghĩ thế nào về chuyện thân mật trong một mối quan hệ yêu đương?",
+   h:"Đây là phần tự nhiên của mối quan hệ. Mỗi người có quan điểm riêng — hãy chia sẻ suy nghĩ thật của bạn.",
+   ph:"Ví dụ: Mình nghĩ khi cả hai đã thật sự tin tưởng nhau thì đó là chuyện tự nhiên..."},
+
+  {id:11,cat:"con",cl:"c-con",lb:"Sự kết nối",ic:"🌙",
+   q:"Nếu hai người có nhu cầu gần gũi khác nhau, bạn nghĩ nên xử lý thế nào?",
+   h:"Ví dụ: một người muốn nhiều hơn, người kia chưa sẵn sàng.",
+   ph:"Ví dụ: Mình nghĩ quan trọng nhất là nói chuyện cởi mở, không ai nên bị ép..."},
+
+  {id:12,cat:"con",cl:"c-con",lb:"Sự kết nối",ic:"🌙",
+   q:"Bạn thoải mái đến mức nào khi nói về mong muốn cá nhân và chuyện riêng tư với người yêu?",
+   h:"Có người rất cởi mở, có người cần thời gian — hãy chia sẻ thật.",
+   ph:"Ví dụ: Mình hơi ngại lúc đầu nhưng nếu đối phương tạo cảm giác an toàn thì..."},
+
+  {id:13,cat:"fut",cl:"c-fut",lb:"Tương lai",ic:"🔮",
+   q:"5 năm tới, bạn hình dung cuộc sống mình sẽ như thế nào?",
+   h:null,
+   ph:"Ví dụ: Mình muốn có sự nghiệp ổn định, có thể đi du lịch nhiều hơn, và..."},
+
+  {id:14,cat:"fut",cl:"c-fut",lb:"Tương lai",ic:"🔮",
+   q:"Bạn nghĩ thế nào về việc có con? Và nếu có thì khi nào?",
+   h:"Không có câu trả lời đúng — chỉ là hiểu nhau thôi.",
+   ph:"Ví dụ: Mình muốn có con nhưng chắc phải sau 30, khi mọi thứ đã ổn định..."},
+
+  {id:15,cat:"fut",cl:"c-fut",lb:"Tương lai",ic:"🔮",
+   q:"Điều gì sẽ khiến bạn rời bỏ một mối quan hệ, dù rất yêu?",
+   h:"Ranh giới là điều quan trọng — hãy chia sẻ giới hạn của bạn.",
+   ph:"Ví dụ: Nếu bị lừa dối hoặc không còn được tôn trọng thì mình nghĩ..."}
+];
+
+let ci = 0, ans = {}, name = "";
+
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (id === 's-name') setTimeout(() => document.getElementById('inpName').focus(), 250);
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function begin() {
+  name = document.getElementById('inpName').value.trim() || "Bạn";
+  document.getElementById('lbName').textContent = `🌸 ${name}`;
+  go('s-quiz');
+  mkDots();
+  render();
+}
+
+// Handle enter key on name input
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('inpName').addEventListener('keydown', e => {
+    if (e.key === 'Enter') begin();
+  });
+});
+
+function mkDots() {
+  document.getElementById('dots').innerHTML = Q.map((_,i) =>
+    `<div class="dot" onclick="jump(${i})"></div>`
+  ).join('');
+}
+
+function upDots() {
+  document.querySelectorAll('.dot').forEach((d,i) => {
+    d.className = 'dot';
+    if (i === ci) d.classList.add('now');
+    else if (ans[Q[i].id]?.trim()) d.classList.add('done');
+  });
+}
+
+function jump(i) { save(); ci = i; render(); }
+
+function save() {
+  const t = document.getElementById('ta');
+  if (t) ans[Q[ci].id] = t.value;
+}
+
+function render() {
+  const q = Q[ci], pct = Math.round(ci/Q.length*100);
+  document.getElementById('pStep').textContent = `Câu ${ci+1} / ${Q.length}`;
+  document.getElementById('pPct').textContent = pct + '%';
+  document.getElementById('pBar').style.width = pct + '%';
+  upDots();
+
+  const v = ans[q.id] || "";
+
+  document.getElementById('qArea').innerHTML = `
+    <div class="qcard">
+      <div class="qcat ${q.cl}">${q.ic} ${q.lb}</div>
+      <div class="qnum">CÂU HỎI ${ci+1}</div>
+      <div class="qtxt">${q.q}</div>
+      ${q.h ? `<div class="qhint">${q.h}</div>` : ''}
+      <textarea id="ta" class="ans" placeholder="${q.ph}" maxlength="800" oninput="onT()">${v}</textarea>
+      <div class="cc" id="cc">${v.length}/800</div>
+    </div>
+    <div class="nav">
+      <div class="nav-l">
+        ${ci > 0 ? '<button class="nbtn nb-back" onclick="prev()">← Quay lại</button>' : '<div></div>'}
+        <button class="nbtn nb-skip" onclick="next()">Bỏ qua</button>
+      </div>
+      <button class="nbtn nb-next" onclick="next()">
+        ${ci === Q.length - 1 ? 'Xem kết quả ✨' : 'Tiếp →'}
+      </button>
+    </div>`;
+
+  if (!isMob()) setTimeout(() => document.getElementById('ta')?.focus(), 150);
+}
+
+function isMob() { return window.innerWidth < 768; }
+
+function onT() {
+  const t = document.getElementById('ta');
+  document.getElementById('cc').textContent = t.value.length + '/800';
+}
+
+function prev() { save(); if(ci>0){ci--;render();window.scrollTo({top:0,behavior:'smooth'})} }
+
+function next() {
+  save();
+  if (ci < Q.length - 1) { ci++; render(); window.scrollTo({top:0,behavior:'smooth'}); }
+  else showRes();
+}
+
+function showRes() {
+  go('s-res');
+
+  const cats = [
+    {k:"life",lb:"🏡 Lối sống",qs:[]},
+    {k:"val",lb:"💎 Giá trị sống",qs:[]},
+    {k:"com",lb:"💬 Giao tiếp",qs:[]},
+    {k:"con",lb:"🌙 Sự kết nối & Thân mật",qs:[]},
+    {k:"fut",lb:"🔮 Tương lai",qs:[]}
+  ];
+  Q.forEach(q => cats.find(c=>c.k===q.cat).qs.push(q));
+
+  const cnt = Object.values(ans).filter(v=>v?.trim()).length;
+
+  let h = `
+    <div class="res-hero">
+      <div class="ico">✨</div>
+      <h2>Kết quả của ${name}</h2>
+      <p>${cnt}/${Q.length} câu đã trả lời · ${new Date().toLocaleDateString('vi-VN')}</p>
+    </div>`;
+
+  cats.forEach(cat => {
+    h += `<div class="sec"><div class="sec-title">${cat.lb}</div>`;
+    cat.qs.forEach(q => {
+      const a = (ans[q.id]||"").trim();
+      h += `<div class="qa">
+        <div class="qa-q">${q.q}</div>
+        <div class="qa-a ${a?'':'empty'}">${a||'— Chưa trả lời —'}</div>
+      </div>`;
+    });
+
+    if (cat.k === 'con') {
+      const tags = intimacyTags();
+      if (tags.length) {
+        h += `<div class="analysis-box">
+          <div class="analysis-label">📊 PHÂN TÍCH NHANH</div>
+          ${tags.map(t=>`<span class="tag ${t.c}">${t.t}</span>`).join(' ')}
+        </div>`;
+      }
+    }
+    h += `</div>`;
+  });
+
+  h += `<div class="insight"><h3>💡 Tổng quan về ${name}</h3>${overviewInsight()}</div>`;
+
+  h += `
+    <div class="share-section">
+      <p>Chia sẻ kết quả cho người ấy để so sánh nhé!</p>
+      <div class="share-btns">
+        <button class="sbtn sbtn-copy" id="copyBtn" onclick="copyResults()">📋 Copy kết quả</button>
+        <button class="sbtn sbtn-redo" onclick="location.reload()">🔄 Làm lại</button>
+      </div>
+    </div>
+    <div class="footer">
+      <p>Loveprint — Relationship Compatibility<br>Bài test này chỉ mang tính tham khảo và giúp hai bạn có thêm chủ đề để trò chuyện.</p>
+    </div>`;
+
+  document.getElementById('s-res').innerHTML = h;
+}
+
+function m(text, kws) { return kws.some(k => text.includes(k)); }
+
+function intimacyTags() {
+  const tags = [];
+  const a9=(ans[9]||"").toLowerCase(), a10=(ans[10]||"").toLowerCase(),
+        a11=(ans[11]||"").toLowerCase(), a12=(ans[12]||"").toLowerCase();
+
+  if(m(a9,["rất quan trọng","quan trọng","cần","thích gần","ôm","nắm tay"])) tags.push({t:"Coi trọng gần gũi",c:"tg"});
+  if(m(a9,["không cần","không quan trọng","bình thường","không thiết"])) tags.push({t:"Không ưu tiên tiếp xúc",c:"ta"});
+
+  if(m(a10,["tự nhiên","bình thường","sẵn sàng","cởi mở","thoải mái","không ngại"])) tags.push({t:"Cởi mở về thân mật",c:"tg"});
+  if(m(a10,["chờ","thời gian","tin tưởng","từ từ","chưa vội","kiên nhẫn"])) tags.push({t:"Cần thời gian & tin tưởng",c:"ta"});
+  if(m(a10,["kết hôn","hôn nhân","cưới","nghiêm túc","giữ gìn"])) tags.push({t:"Chờ hôn nhân",c:"tr"});
+
+  if(m(a11,["nói chuyện","chia sẻ","trao đổi","giao tiếp","tôn trọng","lắng nghe"])) tags.push({t:"Giao tiếp & tôn trọng",c:"tg"});
+  if(m(a11,["tương thích","phù hợp","khó lâu dài","không hợp"])) tags.push({t:"Xem trọng tương thích",c:"tb"});
+
+  if(m(a12,["thoải mái","cởi mở","sẵn sàng","không ngại"])) tags.push({t:"Sẵn sàng chia sẻ",c:"tg"});
+  if(m(a12,["ngại","riêng tư","khó nói","từ từ","cần thời gian"])) tags.push({t:"Cần thời gian mở lòng",c:"ta"});
+
+  return tags;
+}
+
+function overviewInsight() {
+  let p = [];
+  const a8=(ans[8]||"").toLowerCase(),a7=(ans[7]||"").toLowerCase(),
+        a2=(ans[2]||"").toLowerCase(),a10=(ans[10]||"").toLowerCase(),
+        a13=(ans[13]||"").toLowerCase();
+
+  if(m(a8,["ôm","nắm tay","gần","chạm","cạnh"])) p.push("Ngôn ngữ yêu thương thiên về <strong>sự gần gũi thể chất</strong>.");
+  else if(m(a8,["nói","nhắn","khen","lời"])) p.push("Ngôn ngữ yêu thương thiên về <strong>lời nói</strong>.");
+  else if(m(a8,["nấu","chăm","lo","hành động","giúp"])) p.push("Ngôn ngữ yêu thương thiên về <strong>hành động chăm sóc</strong>.");
+
+  if(m(a7,["im","nguội","lặng","bình tĩnh"])) p.push("Khi mâu thuẫn, cần <strong>thời gian nguội lại</strong> trước.");
+  else if(m(a7,["nói ngay","giải quyết","thẳng","không để"])) p.push("Muốn <strong>giải quyết mâu thuẫn ngay</strong>.");
+
+  if(m(a2,["cần","riêng","me time","một mình","tự do"])) p.push("Đề cao <strong>không gian riêng</strong> trong mối quan hệ.");
+  else if(m(a2,["bên nhau","cùng","ở cạnh"])) p.push("Muốn <strong>ở bên nhau</strong> nhiều nhất có thể.");
+
+  if(m(a10,["tự nhiên","bình thường","cởi mở","sẵn sàng"])) p.push("Về thân mật: <strong>cởi mở, xem là phần tự nhiên</strong> của mối quan hệ.");
+  else if(m(a10,["chờ","thời gian","tin tưởng","từ từ"])) p.push("Về thân mật: cần <strong>xây dựng niềm tin sâu</strong> trước khi tiến tới.");
+  else if(m(a10,["kết hôn","cưới","giữ gìn"])) p.push("Về thân mật: muốn <strong>chờ mối quan hệ thật nghiêm túc</strong>.");
+
+  if(m(a13,["gia đình","ổn định","nhà","con"])) p.push("Hướng về <strong>gia đình và sự ổn định</strong> trong tương lai.");
+  else if(m(a13,["tự do","du lịch","trải nghiệm"])) p.push("Ưu tiên <strong>tự do và trải nghiệm</strong> trước.");
+
+  return p.length ? p.map(x=>`<p>${x}</p>`).join('') : '<p>Hãy trả lời chi tiết hơn để nhận phân tích sâu hơn nhé!</p>';
+}
+
+function copyResults() {
+  let txt = `✨ KẾT QUẢ LOVEPRINT — ${name.toUpperCase()}\n`;
+  txt += `📅 ${new Date().toLocaleDateString('vi-VN')}\n`;
+  txt += `${'─'.repeat(36)}\n\n`;
+
+  const cats = [
+    {k:"life",lb:"🏡 LỐI SỐNG"},
+    {k:"val",lb:"💎 GIÁ TRỊ SỐNG"},
+    {k:"com",lb:"💬 GIAO TIẾP"},
+    {k:"con",lb:"🌙 SỰ KẾT NỐI"},
+    {k:"fut",lb:"🔮 TƯƠNG LAI"}
+  ];
+
+  cats.forEach(cat => {
+    txt += `${cat.lb}\n`;
+    Q.filter(q=>q.cat===cat.k).forEach(q => {
+      const a = (ans[q.id]||"").trim();
+      txt += `\n❓ ${q.q}\n`;
+      txt += `💬 ${a || '(Chưa trả lời)'}\n`;
+    });
+    txt += `\n${'─'.repeat(36)}\n\n`;
+  });
+
+  txt += `🌿 Loveprint — Relationship Compatibility`;
+
+  navigator.clipboard.writeText(txt).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = '✅ Đã copy!';
+    btn.classList.add('copied');
+    showToast('Đã copy kết quả — gửi cho người ấy nhé! 💌');
+    setTimeout(() => { btn.textContent = '📋 Copy kết quả'; btn.classList.remove('copied'); }, 3000);
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('Đã copy kết quả!');
+  });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+</script>
+
+</body>
+</html>
